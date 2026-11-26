@@ -32,6 +32,5 @@
       "default": "",
       "description": "可选：自定义 opencode auth.json 路径。留空则自动查找 ~/.local/share/opencode/auth.json、%LOCALAPPDATA%\\opencode\\auth.json 等位置。"
     }
-  },
-  "repository": "https://github.com/<your-account>/opencode-go-usage"
+  }
 }
