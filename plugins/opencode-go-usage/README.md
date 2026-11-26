@@ -2,6 +2,10 @@
 
 在 ZCode 里查看 **OpenCode Go** 套餐（opencode.ai 的 $10/月订阅）用量。
 
+![工具栏里的用量胶囊](docs/images/composer-badge.png)
+
+![用量详情面板](docs/images/usage-popover.png)
+
 ## 功能
 
 - 三个用量窗口：`rolling`（5 小时滚动窗口）、`weekly`（本周）、`monthly`（本月）

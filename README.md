@@ -6,6 +6,27 @@
 插件本体在 [`plugins/opencode-go-usage`](./plugins/opencode-go-usage)，详见
 [插件说明](./plugins/opencode-go-usage/README.md)。
 
+## 效果
+
+选中 OpenCode 的模型时，对话框工具栏里出现用量胶囊（只显示已用百分比，不打扰）：
+
+![工具栏里的用量胶囊](./plugins/opencode-go-usage/docs/images/composer-badge.png)
+
+点一下展开三个窗口的详情：进度条、剩余额度、重置倒计时：
+
+![用量详情面板](./plugins/opencode-go-usage/docs/images/usage-popover.png)
+
+切换成其它模型后胶囊自动消失，不会常驻。也可以随时用 `/opencode-usage` 要一份文本报告：
+
+```
+OpenCode Go 用量
+──────────────────────────────────────────────
+5 小时窗口  ████░░░░░░░░      3% 已用  剩余 97%
+            ↳ 重置于 2026-11-26 21:30（3 小时 2 分钟后）
+本周        █░░░░░░░░░░░      1% 已用  剩余 99%
+本月        ░░░░░░░░░░░░      0% 已用  剩余 100%
+```
+
 ## 安装
 
 1. 打开 ZCode →「插件市场」→「添加」→「添加插件市场」
