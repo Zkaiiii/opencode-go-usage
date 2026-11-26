@@ -1,0 +1,12 @@
+# 依赖
+node_modules/
+
+# 运行时/调试产物
+*.log
+*.ocg.tmp
+*.ocg.tmp.json
+.ocg/
+
+# 系统
+.DS_Store
+Thumbs.db

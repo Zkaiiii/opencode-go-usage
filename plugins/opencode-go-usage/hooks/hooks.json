@@ -1,0 +1,19 @@
+{
+  "description": "OpenCode Go 用量浮层：会话启动时检查 app.asar 是否仍带注入行，ZCode 升级覆盖后自动重新注入（修改 app.asar，成功后需完全退出并重开；不想自动修复就创建 ~/.zcode/opencode-go-usage-overlay/.disabled 或把 config.json 的 autoRepair 设为 false）。",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": true,
+            "command": "node \"${ZCODE_PLUGIN_ROOT}/hooks/session-start.mjs\"",
+            "timeoutMs": 240000,
+            "statusMessage": "检查 OpenCode Go 用量浮层…"
+          }
+        ]
+      }
+    ]
+  }
+}

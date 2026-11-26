@@ -1,0 +1,30 @@
+{
+  "name": "opencode-go-usage",
+  "version": "0.3.0",
+  "description": "ZCode 插件：查看 OpenCode Go 套餐用量，可选把用量胶囊常驻到对话框工具栏。",
+  "private": true,
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "linzhikai",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "overlay:status": "node tools/overlay-install.mjs status",
+    "overlay:install": "node tools/overlay-install.mjs install",
+    "overlay:sync": "node tools/overlay-install.mjs sync",
+    "overlay:remove": "node tools/overlay-install.mjs remove"
+  },
+  "files": [
+    ".zcode-plugin",
+    "commands",
+    "hooks",
+    "overlay",
+    "scripts",
+    "skills",
+    "tools",
+    "README.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,43 @@
+# OpenCode Go 用量 · ZCode 插件市场
+
+在 [ZCode](https://zcode.z.ai) 里查看 **OpenCode Go** 套餐用量（opencode.ai 的 $10/月订阅）：
+5 小时滚动窗口 / 本周 / 本月，各自的已用百分比、剩余额度和重置时间。
+
+插件本体在 [`plugins/opencode-go-usage`](./plugins/opencode-go-usage)，详见
+[插件说明](./plugins/opencode-go-usage/README.md)。
+
+## 安装
+
+1. 打开 ZCode →「插件市场」→「添加」→「添加插件市场」
+2. 粘贴本仓库地址：
+
+   ```
+   https://github.com/<你的账号>/opencode-go-usage
+   ```
+
+3. 在「个人」里找到 **OpenCode Go 用量**，点击安装
+
+## 三种用法
+
+| 方式 | 入口 | 说明 |
+| --- | --- | --- |
+| 技能 | 说「opencode go 用量」 | 自动触发 |
+| 命令 | `/opencode-usage` | 直接出一条报告 |
+| 常驻胶囊 | `/opencode-overlay install` | 在对话框工具栏显示，**仅选中 OpenCode 模型时出现** |
+
+## 安全说明
+
+- 只调用 OpenCode 的**只读**用量接口 `GET https://opencode.ai/zen/go/v1/usage`，不修改任何账号状态。
+- API key 从插件设置、环境变量或 `auth.json` / ZCode provider 配置中读取，**不会**出现在任何输出里（只显示 `sk-x…abcd` 掩码）。
+- 常驻胶囊是可选功能：它会修改 ZCode 的 `app.asar`（在 `out/main/index.js` 头部加一行注入）。每次 ZCode 升级后由插件自带的 SessionStart 钩子自动修复；不想要就用 `/opencode-overlay remove` 卸载。
+
+## 开发
+
+```bash
+cd plugins/opencode-go-usage
+npm test
+```
+
+## 许可
+
+[MIT](./plugins/opencode-go-usage/LICENSE)

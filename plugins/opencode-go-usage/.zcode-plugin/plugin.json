@@ -1,0 +1,37 @@
+{
+  "name": "opencode-go-usage",
+  "version": "0.3.0",
+  "description": "在 ZCode 里查看 OpenCode Go 套餐用量：MCP 工具/命令随时查，另可选把用量胶囊常驻到对话框工具栏（注入 app.asar，升级后自动修复）。",
+  "author": {
+    "name": "linzhikai"
+  },
+  "license": "MIT",
+  "commands": "./commands",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": {
+    "opencode_go": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-server.mjs"
+      ],
+      "env": {
+        "OPENCODE_GO_USAGE_API_KEY": "${user_config.api_key}",
+        "OPENCODE_GO_USAGE_AUTH_FILE": "${user_config.auth_file}"
+      }
+    }
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "default": "",
+      "description": "OpenCode API key（opencode.ai/console/account#api-keys）。留空则依次回退到 OPENCODE_API_KEY 环境变量和 opencode 的 auth.json。"
+    },
+    "auth_file": {
+      "type": "string",
+      "default": "",
+      "description": "可选：自定义 opencode auth.json 路径。留空则自动查找 ~/.local/share/opencode/auth.json、%LOCALAPPDATA%\\opencode\\auth.json 等位置。"
+    }
+  },
+  "repository": "https://github.com/<your-account>/opencode-go-usage"
+}
