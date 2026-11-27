@@ -62,6 +62,49 @@ node tools/overlay-install.mjs remove    # 移除注入
 - `~/.zcode/opencode-go-usage-overlay/config.json` 可改 `refreshMinutes`、`apiKey`、`authFile`、`enabled`、`autoRepair`、`modelMatches`。
 - 与 `zcode-token-usage-statusbar`（zusage）**会冲突**：它的 SessionStart 钩子会自动注入它自己的状态条，两套浮层会叠在一起。要用本插件这套，先在「设置 → 插件」里卸载或禁用 zusage。
 
+## 边缘 IP 测速与 DNS 观测（实验性）
+
+参考 [opencode-go-boost](https://github.com/yueguangwangzuo/opencode-go-boost) 的思路：链路慢和模型慢是两件事，
+换 Cloudflare 边缘修的是**首字节**，不是 tok/s。
+
+```bash
+node tools/edge-probe.mjs          # 测候选边缘，输出 TCP / TLS / 首字节 / colo
+node tools/edge-probe.mjs --json   # 同上，JSON
+```
+
+实测样例（中国南方直连、未开代理）：
+
+```
+172.64.155.209   48ms   113ms   170ms  SIN
+104.18.11.66    268ms   562ms   845ms  LAX   ← 当前
+104.18.10.66   1333ms  1627ms  1916ms  LAX   ← 当前
+```
+
+**观测**（默认开，只写日志、不改解析）：主进程会挂一层 `dns.lookup` 旁路，
+把每个域名的解析结果和调用方写进 `~/.zcode/opencode-go-usage-overlay/dns-trace.log`。
+用来回答「模型请求到底走不走主进程解析」——不走的话，下面的 pin 没有意义。
+
+**固定**（默认关）：确认有效后，在 `config.json` 里打开：
+
+```json
+{
+  "edgeIp": {
+    "trace": true,
+    "enabled": true,
+    "pin": "172.64.155.209",
+    "host": "opencode.ai"
+  }
+}
+```
+
+只对 `host` 生效，只接管 IPv4，卸载/改回 `enabled:false` 即还原，不写系统 hosts、不需要管理员权限。
+
+注意事项：
+
+- 边缘 colo 由网络路由决定，pin 一个 IP 不保证永远落在同一个 colo；数值波动大时以多轮中位数为准。
+- 只影响本进程（ZCode 主进程），不影响系统里其它程序。
+- 这个功能是实验性的：请先用 `edge-probe` 和 `dns-trace.log` 确认收益，再决定是否开启。
+
 
 ## 凭据解析顺序
 

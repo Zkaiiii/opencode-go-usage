@@ -15,7 +15,7 @@ const { readOpencodeModels } = require("./models.cjs");
 const LOG_PATH = path.join(RUNTIME, "overlay.log");
 
 const TAG = "[opencode-go-usage]";
-const DEFAULTS = { enabled: true, refreshMinutes: 5, timeoutMs: 10000, apiKey: "", authFile: "", modelMatches: [] };
+const DEFAULTS = { enabled: true, refreshMinutes: 5, timeoutMs: 10000, apiKey: "", authFile: "", modelMatches: [], edgeIp: {} };
 
 function log(...args) {
   const line = `${new Date().toISOString()} ${args.join(" ")}`;
@@ -142,8 +142,35 @@ if (electron && typeof electron === "object" && electron.app) {
   }
 
   const cfg = readConfig();
+  installEdgeTrace(cfg);
   const intervalMs = Math.max(60_000, (Number(cfg.refreshMinutes) || DEFAULTS.refreshMinutes) * 60_000);
   refresh();
   setInterval(refresh, intervalMs).unref?.();
   log(`已启动，刷新间隔 ${Math.round(intervalMs / 60000)} 分钟`);
+}
+
+/**
+ * DNS 观测 / 边缘 IP 固定（默认只观测，不改解析）。
+ * 观测结果写到运行时的 dns-trace.log，用来确认模型请求是否走主进程的 DNS 解析。
+ */
+function installEdgeTrace(cfg) {
+  const edge = cfg.edgeIp || {};
+  if (edge.trace === false) {
+    log("dns-trace 已按配置关闭");
+    return;
+  }
+  try {
+    const { createDnsTrace } = require("./dns-trace.cjs");
+    const trace = createDnsTrace({
+      dnsLike: require("node:dns"),
+      logPath: path.join(RUNTIME, "dns-trace.log"),
+      host: edge.host || "opencode.ai",
+      enabled: !!edge.enabled,
+      pin: edge.pin || "",
+    });
+    trace.install();
+    log(`dns-trace 已安装（enabled=${trace.enabled}${trace.enabled ? ` pin=${trace.pinIp}` : ""}）`);
+  } catch (e) {
+    log("dns-trace 安装失败", String(e && e.message));
+  }
 }

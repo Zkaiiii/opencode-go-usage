@@ -13,8 +13,8 @@
     {
       "name": "opencode-go-usage",
       "source": "./plugins/opencode-go-usage",
-      "version": "0.3.1",
-      "description": "查看 OpenCode Go 套餐用量（5 小时 / 本周 / 本月），可选把用量胶囊常驻到对话框工具栏（仅选中 OpenCode 模型时显示）。",
+      "version": "0.4.0",
+      "description": "查看 OpenCode Go 套餐用量（5 小时 / 本周 / 本月），可选把用量胶囊常驻到对话框工具栏；附带边缘 IP 测速与 DNS 观测（实验性）。",
       "displayName": "OpenCode Go 用量",
       "displayName_i18n": {
         "zh-CN": "OpenCode Go 用量",

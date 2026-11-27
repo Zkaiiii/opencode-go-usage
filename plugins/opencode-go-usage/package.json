@@ -1,6 +1,6 @@
 {
   "name": "opencode-go-usage",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "ZCode 插件：查看 OpenCode Go 套餐用量，可选把用量胶囊常驻到对话框工具栏。",
   "private": true,
   "type": "commonjs",
@@ -14,7 +14,8 @@
     "overlay:status": "node tools/overlay-install.mjs status",
     "overlay:install": "node tools/overlay-install.mjs install",
     "overlay:sync": "node tools/overlay-install.mjs sync",
-    "overlay:remove": "node tools/overlay-install.mjs remove"
+    "overlay:remove": "node tools/overlay-install.mjs remove",
+    "probe": "node tools/edge-probe.mjs"
   },
   "files": [
     ".zcode-plugin",

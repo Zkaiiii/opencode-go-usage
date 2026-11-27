@@ -251,6 +251,7 @@ function syncRuntime() {
     [path.join(PLUGIN_ROOT, "overlay", "loader.cjs"), "loader.cjs"],
     [path.join(PLUGIN_ROOT, "overlay", "renderer.js"), "renderer.js"],
     [path.join(PLUGIN_ROOT, "overlay", "models.cjs"), "models.cjs"],
+    [path.join(PLUGIN_ROOT, "overlay", "dns-trace.cjs"), "dns-trace.cjs"],
     [path.join(PLUGIN_ROOT, "scripts", "lib", "opencode-usage.mjs"), "usage-lib.mjs"],
     // 安装器自身也放一份：计划任务的收尾命令引用这个稳定路径，插件升级/换目录都不受影响
     [fileURLToPath(import.meta.url), "overlay-install.mjs"],
@@ -263,7 +264,11 @@ function syncRuntime() {
   if (!fs.existsSync(cfgPath)) {
     fs.writeFileSync(
       cfgPath,
-      JSON.stringify({ enabled: true, refreshMinutes: 5, timeoutMs: 10000, apiKey: "", authFile: "", autoRepair: true }, null, 2) + "\n",
+      JSON.stringify(
+        { enabled: true, refreshMinutes: 5, timeoutMs: 10000, apiKey: "", authFile: "", autoRepair: true, modelMatches: [], edgeIp: { trace: true, enabled: false, pin: "" } },
+        null,
+        2,
+      ) + "\n",
     );
   }
   return RUNTIME_DIR;
