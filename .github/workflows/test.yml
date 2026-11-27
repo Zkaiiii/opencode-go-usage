@@ -20,4 +20,4 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Run tests
         working-directory: plugins/opencode-go-usage
-        run: node --test tests/
+        run: node scripts/run-tests.mjs

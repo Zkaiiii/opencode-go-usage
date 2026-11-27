@@ -1,6 +1,6 @@
 {
   "name": "opencode-go-usage",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "在 ZCode 里查看 OpenCode Go 套餐用量：MCP 工具/命令随时查，另可选把用量胶囊常驻到对话框工具栏（注入 app.asar，升级后自动修复）。",
   "author": {
     "name": "linzhikai"
