@@ -33,7 +33,7 @@ OpenCode Go 用量
 2. 粘贴本仓库地址：
 
    ```
-   https://github.com/<你的账号>/opencode-go-usage
+   https://github.com/Zkaiiii/opencode-go-usage
    ```
 
 3. 在「个人」里找到 **OpenCode Go 用量**，点击安装

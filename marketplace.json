@@ -6,7 +6,8 @@
     "zh-CN": "ZCode 插件市场：OpenCode Go 套餐用量查询与常驻胶囊。"
   },
   "owner": {
-    "name": "linzhikai"
+    "name": "linzhikai",
+    "url": "https://github.com/Zkaiiii"
   },
   "plugins": [
     {
@@ -15,13 +16,23 @@
       "version": "0.3.0",
       "description": "查看 OpenCode Go 套餐用量（5 小时 / 本周 / 本月），可选把用量胶囊常驻到对话框工具栏（仅选中 OpenCode 模型时显示）。",
       "displayName": "OpenCode Go 用量",
-      "displayName_i18n": { "zh-CN": "OpenCode Go 用量", "en": "OpenCode Go Usage" },
+      "displayName_i18n": {
+        "zh-CN": "OpenCode Go 用量",
+        "en": "OpenCode Go Usage"
+      },
       "description_i18n": {
         "zh-CN": "查看 OpenCode Go 套餐用量（5 小时 / 本周 / 本月），可选把用量胶囊常驻到对话框工具栏（仅选中 OpenCode 模型时显示）。",
         "en": "Inspect OpenCode Go plan usage (rolling 5h / weekly / monthly) with an optional composer badge that only shows for OpenCode models."
       },
       "category": "monitoring",
-      "keywords": ["opencode", "usage", "quota", "statusbar", "go"]
+      "keywords": [
+        "opencode",
+        "usage",
+        "quota",
+        "statusbar",
+        "go"
+      ],
+      "icon": "https://raw.githubusercontent.com/Zkaiiii/opencode-go-usage/main/plugins/opencode-go-usage/docs/images/usage-popover.png"
     }
   ]
 }
