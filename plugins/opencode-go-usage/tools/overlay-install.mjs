@@ -318,7 +318,7 @@ function writeFinalizeCmd(asar) {
     runPath,
     [
       "@echo off",
-      `"${process.execPath}" "${installer}" finalize --asar "${asar}" --retry 1800 --task ${TASK_NAME} >> "${outPath}" 2>&1`,
+      `"${process.execPath}" "${installer}" finalize --asar "${asar}" --retry 43200 --task ${TASK_NAME} >> "${outPath}" 2>&1`,
     ].join("\r\n") + "\r\n",
   );
   fs.writeFileSync(

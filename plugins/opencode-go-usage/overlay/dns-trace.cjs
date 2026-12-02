@@ -17,17 +17,21 @@ function isIPv4(s) {
   return IPV4.test(String(s || "")) && String(s).split(".").every((n) => Number(n) <= 255);
 }
 
-/** 从调用栈里挑出第一个不属于本文件的帧，用来判断请求来自主进程还是其它模块。 */
+/** 取调用栈前几帧（跳过本文件），用来判断请求来自哪个模块。 */
 function callerOf(skipFile) {
+  const prev = Error.stackTraceLimit;
+  Error.stackTraceLimit = 30;
   const stack = new Error().stack || "";
-  const lines = stack.split("\n").slice(1);
-  for (const line of lines) {
+  Error.stackTraceLimit = prev;
+  const frames = [];
+  for (const line of stack.split("\n").slice(1)) {
     const t = line.trim();
     if (!t.startsWith("at ")) continue;
     if (skipFile && t.includes(skipFile)) continue;
-    return t.replace(/^at\s+/, "").slice(0, 180);
+    frames.push(t.replace(/^at\s+/, ""));
+    if (frames.length >= 3) break;
   }
-  return "";
+  return frames.join(" <- ").slice(0, 300);
 }
 
 function rotate(logPath) {
@@ -74,9 +78,11 @@ function createDnsTrace(opts) {
     const key = `${hostname} -> ${address || "-"}`;
     const n = (seen.get(key) || 0) + 1;
     seen.set(key, n);
-    // 同一结果只记前 3 次，避免刷屏；每次都记调用方会淹没日志
-    if (n > 3) return;
-    log(`${hostname} -> ${address || "-"}${error ? ` (${error})` : ""} #${n} | ${caller}`);
+    // 同一结果记前 20 次，够看模式又不至于刷屏
+    if (n > 20) return;
+    // [own] 标记：这次解析来自插件自己的用量查询，不是模型请求
+    const own = globalThis.__OCG_OWN_DNS__ ? "[own] " : "";
+    log(`${own}${hostname} -> ${address || "-"}${error ? ` (${error})` : ""} #${n} | ${caller}`);
   }
 
   function patchedLookup(hostname, options, callback) {

@@ -1,6 +1,6 @@
 {
   "name": "opencode-go-usage",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "ZCode 插件：查看 OpenCode Go 套餐用量，可选把用量胶囊常驻到对话框工具栏。",
   "private": true,
   "type": "commonjs",

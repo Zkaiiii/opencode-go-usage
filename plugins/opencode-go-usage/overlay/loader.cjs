@@ -66,7 +66,14 @@ async function fetchOnce(cfg) {
   if (cfg.apiKey) env.OPENCODE_GO_USAGE_API_KEY = String(cfg.apiKey);
   if (cfg.authFile) env.OPENCODE_GO_USAGE_AUTH_FILE = String(cfg.authFile);
   const { queryUsage } = await loadLib();
-  const result = await queryUsage({ env, timeoutMs: Number(cfg.timeoutMs) || DEFAULTS.timeoutMs });
+  // 标记「这次解析来自插件自己的用量查询」，dns-trace 据此把模型请求区分开
+  globalThis.__OCG_OWN_DNS__ = true;
+  let result;
+  try {
+    result = await queryUsage({ env, timeoutMs: Number(cfg.timeoutMs) || DEFAULTS.timeoutMs });
+  } finally {
+    globalThis.__OCG_OWN_DNS__ = false;
+  }
   return buildPayload(result, cfg);
 }
 
